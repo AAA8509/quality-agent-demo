@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>质量智能体 · 智能卡个人化</title>
+<link rel="stylesheet" href="/static/styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23151a1f'/%3E%3Cpath d='M9 22V10h7a4 4 0 0 1 0 8h-3l5 4' stroke='%234aa8ff' stroke-width='2.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+</head>
+<body>
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg viewBox="0 0 24 24" width="18" height="18"><rect x="2.6" y="5.4" width="18.8" height="13.2" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2.6 9.6h18.8" stroke="currentColor" stroke-width="1.8"/><path d="M7.2 15.1l1.9 1.9 4-4.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="brand-text">
+        <div class="brand-title">质量智能体</div>
+        <div class="brand-sub">智能卡个人化 · 贷记卡</div>
+      </div>
+    </div>
+
+    <nav class="nav" id="nav">
+      <button class="nav-item active" data-view="overview">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="4.5" rx="1.5"/><rect x="13.5" y="10.5" width="7.5" height="10.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>
+        概览
+      </button>
+      <button class="nav-item" data-view="warnings">
+        <svg viewBox="0 0 24 24"><path d="M12 3.5 21 19H3L12 3.5Z"/><path d="M12 9.5v4.2M12 16.6v.1"/></svg>
+        预警清单
+        <span class="nav-badge" id="navWarnBadge"></span>
+      </button>
+      <button class="nav-item" data-view="data">
+        <svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.66 3.58 3 8 3s8-1.34 8-3V6"/><path d="M4 12v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/></svg>
+        数据资产
+      </button>
+      <button class="nav-item" data-view="kb">
+        <svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v14.5H6.5A2.5 2.5 0 0 0 4 20V5.5Z"/><path d="M8 7.5h8M8 11h5.5"/></svg>
+        知识库
+        <span class="nav-badge" id="navKbBadge"></span>
+      </button>
+      <button class="nav-item" data-view="audit">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.2V12l3.4 2"/></svg>
+        审计回溯
+      </button>
+      <button class="nav-item" data-view="settings">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M4.5 12H2.1M21.9 12h-2.4M6.7 6.7 5 5M19 19l-1.7-1.7M17.3 6.7 19 5M5 19l1.7-1.7"/></svg>
+        模型设置
+      </button>
+    </nav>
+
+    <div class="side-foot">
+      <div class="engine-box" id="engineBox">
+        <span class="dot"></span>
+        <div>
+          <div class="engine-name" id="engineName">规则引擎</div>
+          <div class="engine-state" id="engineState">离线可运行</div>
+        </div>
+      </div>
+      <div class="side-meta">
+        <span id="sideAnchor">数据截止 —</span>
+        <span class="sep">·</span>
+        <span>v1.0</span>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="title-wrap">
+        <h1 id="viewTitle">概览</h1>
+        <p class="sub" id="viewSub">全厂质量态势与风险分布</p>
+      </div>
+      <div class="top-actions" id="topActions"></div>
+    </header>
+
+    <div class="scroll" id="viewRoot">
+
+      <!-- ============ 概览 ============ -->
+      <section class="view active" id="view-overview">
+        <div class="kpis" id="ovKpis"></div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>重点关注</h3>
+            <span class="hint">按风险分排序的前 3 项，点击查看证据链</span>
+          </div>
+          <div class="focus" id="ovFocus"></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-head"><h3>风险分布 · 按工序</h3><span class="hint">四色堆叠，右侧为该工序最高风险分</span></div>
+            <div id="ovStepBars"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h3>近 90 天不合格率</h3><span class="hint">按检验日聚合</span></div>
+            <div id="ovTrend"></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-head"><h3>不合格 Pareto · 工序</h3><span class="hint">近 90 天不合格数累计占比</span></div>
+            <div id="ovPareto"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h3>设备对比</h3><span class="hint">近 90 天不合格率</span></div>
+            <div id="ovMachines"></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-head"><h3>质量成本 · 缺陷排序</h3><span class="hint">按累计质量成本</span></div>
+            <div id="ovDefects"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h3>待办 · 开放问题账龄</h3><span class="hint">账龄越长越需要重新评审</span></div>
+            <div id="ovAging"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 预警清单 ============ -->
+      <section class="view" id="view-warnings">
+        <div class="toolbar">
+          <div class="chips" id="warnChips"></div>
+          <select id="warnStep" class="select"></select>
+          <input id="warnSearch" class="input" type="search" placeholder="搜索工序 / 控制特性…">
+          <div class="spacer"></div>
+          <select id="assessEngine" class="select">
+            <option value="rule">规则引擎</option>
+            <option value="llm">大模型增强</option>
+          </select>
+          <button class="btn primary" id="btnAssess">运行评估</button>
+          <button class="btn" id="btnExport">导出报告</button>
+        </div>
+        <div class="panel tight">
+          <table class="tbl" id="warnTable">
+            <thead>
+              <tr>
+                <th style="width:86px">等级</th>
+                <th style="width:74px" class="num">风险分</th>
+                <th style="width:104px">工序</th>
+                <th>控制特性</th>
+                <th style="width:56px">特性级</th>
+                <th style="width:104px" class="num">近30天不合格率</th>
+                <th style="width:112px">检验方式</th>
+                <th>主要驱动</th>
+                <th style="width:62px" class="num">置信度</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <div class="empty" id="warnEmpty" hidden>暂无评估结果，先点一下「运行评估」</div>
+        </div>
+      </section>
+
+      <!-- ============ 数据资产 ============ -->
+      <section class="view" id="view-data">
+        <div class="toolbar">
+          <span class="hint">数据集是不可变的：每次导入都会生成新版本，旧版本永久保留，评估快照会绑定版本号。</span>
+          <div class="spacer"></div>
+          <button class="btn" id="btnSeed">重新生成样例数据</button>
+        </div>
+        <div class="ds-grid" id="dsGrid"></div>
+        <div class="panel" id="dsPreviewPanel" hidden>
+          <div class="panel-head">
+            <h3 id="dsPreviewTitle">预览</h3>
+            <span class="hint" id="dsPreviewSub"></span>
+          </div>
+          <div class="table-wrap" id="dsPreview"></div>
+        </div>
+      </section>
+
+      <!-- ============ 审计回溯 ============ -->
+      <section class="view" id="view-audit">
+        <div class="audit-layout">
+          <div class="panel audit-list">
+            <div class="panel-head"><h3>评估快照</h3><span class="hint">选两条对比</span></div>
+            <div id="snapList" class="snap-list"></div>
+          </div>
+          <div class="panel audit-diff">
+            <div class="panel-head">
+              <h3>差异对比</h3>
+              <div class="spacer"></div>
+              <button class="btn sm" id="btnDiffClear">清空</button>
+              <button class="btn sm primary" id="btnDiff">开始对比</button>
+            </div>
+            <div id="diffBody"><div class="empty">在上方快照列表中选两条（A 基线 / B 对比），然后点「开始对比」</div></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3>审计日志</h3><span class="hint">append-only：导入、评估、配置变更都会留痕</span></div>
+          <div id="auditLog" class="audit-log"></div>
+        </div>
+      </section>
+
+      <!-- ============ 知识库 ============ -->
+      <section class="view" id="view-kb">
+        <div class="kpis" id="kbKpis"></div>
+
+        <div class="toolbar kb-bar">
+          <input id="kbQuery" class="input kb-search" type="search"
+                 placeholder="描述一个问题，例如：磁条偏移 / 芯片针孔 / 卡号打印错误">
+          <select id="kbYear" class="select"></select>
+          <select id="kbCat" class="select"></select>
+          <select id="kbStation" class="select"></select>
+          <button class="btn primary" id="btnKbSearch">检索</button>
+          <div class="spacer"></div>
+          <button class="btn" id="btnKbImport">导入异常表</button>
+          <button class="btn" id="btnKbAnnual">年度汇总</button>
+          <button class="btn" id="btnKbSolution">相似问题方案</button>
+        </div>
+
+        <div class="kb-layout">
+          <div class="panel tight" id="kbResultsPanel">
+            <div class="panel-head" style="padding:13px 16px 0">
+              <h3 id="kbResultTitle">检索结果</h3>
+              <span class="hint" id="kbResultHint">输入关键词，或直接点「相似问题方案」</span>
+            </div>
+            <div id="kbResults" class="kb-results"></div>
+          </div>
+        </div>
+
+        <div class="panel" id="kbReportPanel" hidden>
+          <div class="panel-head">
+            <h3 id="kbReportTitle">报告</h3>
+            <div class="spacer"></div>
+            <a class="btn sm" id="btnKbExport">下载 Markdown</a>
+            <button class="btn sm" id="btnKbBack">← 返回检索</button>
+          </div>
+          <div class="kb-md" id="kbReportBody"></div>
+        </div>
+      </section>
+
+      <!-- ============ 设置 ============ -->
+      <section class="view" id="view-settings">
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-head"><h3>大模型（可选）</h3><span class="hint">OpenAI 兼容接口</span></div>
+            <div class="form">
+              <label class="field">
+                <span>接口地址</span>
+                <input class="input" id="llmBase" placeholder="https://api.deepseek.com/v1">
+              </label>
+              <label class="field">
+                <span>模型</span>
+                <input class="input" id="llmModel" placeholder="deepseek-chat">
+              </label>
+              <label class="field">
+                <span>API Key</span>
+                <input class="input" id="llmKey" type="password" placeholder="sk-…（留空则不修改）">
+              </label>
+              <label class="field row">
+                <input type="checkbox" id="llmEnabled">
+                <span>启用大模型增强（关闭时只跑规则引擎）</span>
+              </label>
+              <div class="btn-row">
+                <button class="btn primary" id="btnSaveLlm">保存</button>
+                <button class="btn" id="btnTestLlm">测试连接</button>
+                <button class="btn ghost" id="btnClearKey">清除 Key</button>
+              </div>
+              <div class="note" id="llmNote"></div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h3>评估口径</h3><span class="hint">当前生效的模型定义</span></div>
+            <div class="formula">
+              <div class="formula-row"><b>风险分</b> = 100 × ( 0.45·S′ + 0.40·O′ + 0.15·D′ ) + 结构性缺口惩罚</div>
+              <div class="formula-sub">S′ = (S−1)/9，S 取「缺陷目录严重度 / 年内最高严重度 / 特性等级下限」三者最大值</div>
+              <div class="formula-sub">O′ = (O−1)/9，O 由不合格率水平、相对基线倍数、复发、开放问题、变更与悬置合成</div>
+              <div class="formula-sub">D′ = (D−1)/9，D 由检验方式强度叠加控制计划覆盖缺口、反应计划缺失</div>
+              <div class="divider"></div>
+              <div class="formula-row"><b>缺口惩罚</b></div>
+              <div class="formula-sub">· 无控制计划 + 有历史问题 + 严重度 ≥ 8 &nbsp;→&nbsp; +8</div>
+              <div class="formula-sub">· 有控制项但无反应计划 + 严重度 ≥ 7 &nbsp;→&nbsp; +4</div>
+              <div class="formula-sub">· 不合格率激增（≥3 倍基线）&nbsp;→&nbsp; +5　· 超出规范允许水平 &nbsp;→&nbsp; +4</div>
+              <div class="formula-sub">· CPK &lt; 1.00 &nbsp;→&nbsp; +10　· CPK &lt; 1.33 &nbsp;→&nbsp; +4</div>
+              <div class="divider"></div>
+              <div class="formula-row"><b>结论必须可复现</b></div>
+              <div class="formula-sub">同一数据版本 + 同一参数 → 同一输出指纹。大模型只补充根因假设与措施，<em>不参与打分</em>。</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<!-- 详情抽屉 -->
+<div class="drawer-mask" id="drawerMask" hidden></div>
+<aside class="drawer" id="drawer" hidden>
+  <div class="drawer-head">
+    <div>
+      <div class="drawer-kicker" id="drawerKicker"></div>
+      <h2 id="drawerTitle"></h2>
+    </div>
+    <button class="icon-btn" id="drawerClose">✕</button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+</aside>
+
+<div class="toasts" id="toasts"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

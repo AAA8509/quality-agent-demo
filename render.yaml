@@ -1,0 +1,17 @@
+# Render 蓝图：把这个文件留在仓库根目录，Render 会自动识别
+# 免费套餐（plan: free）会休眠，建议演示前 10 分钟先打开一次唤醒
+services:
+  - type: web
+    name: quality-agent-demo
+    runtime: docker
+    plan: free
+    region: singapore          # 离国内最近；可选 oregon / frankfurt / ohio / virginia
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: QA_PASSWORD
+        sync: false            # 创建时手填，或稍后在面板里改
+      - key: QA_DEMO
+        value: "1"
+      - key: QA_RESET
+        value: "1"
