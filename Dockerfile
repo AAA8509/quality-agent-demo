@@ -8,7 +8,8 @@ ENV PYTHONUNBUFFERED=1 \
 WORKDIR /app
 
 # 只有 Excel(.xlsx) 导入需要它；CSV 不用。装了让线上和本地行为一致。
-RUN pip install --no-cache-dir openpyxl
+RUN pip install --no-cache-dir -i https://pypi.tuna.tsinghua.edu.cn/simple openpyxl \
+ || pip install --no-cache-dir openpyxl
 
 COPY app/ ./app/
 COPY web/ ./web/
